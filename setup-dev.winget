@@ -1,0 +1,94 @@
+
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+
+# Windows Developer Workstation
+# Usage: winget configure -f configuration.winget
+
+properties:
+  resources:
+
+    # Enable Windows Developer Mode
+    - resource: Microsoft.Windows.Settings/WindowsSettings
+      directives:
+        description: Enable Developer Mode
+        allowPrerelease: true
+        securityContext: elevated
+      settings:
+        DeveloperMode: true
+
+    # Git
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Git
+      settings:
+        id: Git.Git
+        source: winget
+
+    # Visual Studio Code
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Visual Studio Code
+      settings:
+        id: Microsoft.VisualStudioCode
+        source: winget
+
+    # PowerShell 7
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install PowerShell 7
+      settings:
+        id: Microsoft.PowerShell
+        source: winget
+
+
+    # Windows Terminal
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Windows Terminal
+      settings:
+        id: Microsoft.WindowsTerminal
+        source: winget
+
+    # 7-Zip
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install 7-Zip
+      settings:
+        id: 7zip.7zip
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Apache Maven
+      settings:
+        id: Apache.Maven
+        source: winget  
+
+    # --------------------------------
+    # INFRASTRUCTURE AS CODE
+    # --------------------------------
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Terraform
+      settings:
+        id: Hashicorp.Terraform
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Azure CLI
+      settings:
+        id: Microsoft.AzureCLI
+        source: winget
+
+        
+  configurationVersion: 0.2.0
+
+# How to run
+
+#1- Open PowerShell as Administrator.
+
+#2- Validate the configuration: winget configure validate -f .\setup-dev.winget
+
+#3-Apply it: winget configure -f .\configuration.winget
