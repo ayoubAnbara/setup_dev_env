@@ -23,7 +23,22 @@ properties:
       settings:
         id: Git.Git
         source: winget
-
+    # KeePass
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install KeePass
+      settings:
+        id: DominikReichl.KeePass
+        source: winget     
+        
+    # WinMerge
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install WinMerge
+      settings:
+        id: WinMerge.WinMerge
+        source: winget 
+        
     # Visual Studio Code
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       directives:
