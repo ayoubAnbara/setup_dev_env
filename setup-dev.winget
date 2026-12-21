@@ -38,6 +38,44 @@ properties:
       settings:
         id: WinMerge.WinMerge
         source: winget 
+
+    # Notepad++
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Notepad++
+      settings:
+        id: Notepad++.Notepad++
+        source: winget 
+
+    # JetBrains.Toolbox
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install JetBrains.Toolbox
+      settings:
+        id: JetBrains.Toolbox
+        source: winget         
+
+    # Mozilla.Firefox
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Mozilla.Firefox
+      settings:
+        id: Mozilla.Firefox
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Schniz.fnm
+      settings:
+        id: Schniz.fnm
+        source: winget      
+ 
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install Bruno.Bruno
+      settings:
+        id: Bruno.Bruno
+        source: winget  
         
     # Visual Studio Code
     - resource: Microsoft.WinGet.DSC/WinGetPackage
