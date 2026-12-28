@@ -115,7 +115,15 @@ properties:
         description: Install Apache Maven
       settings:
         id: Apache.Maven
-        source: winget  
+        source: winget 
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install MQTT Desktop Client
+      settings:
+        id: emqx.mqttx
+        source: winget         
+        
 
     # --------------------------------
     # INFRASTRUCTURE AS CODE
